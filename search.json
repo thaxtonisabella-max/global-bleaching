@@ -4,28 +4,28 @@
     "href": "interactive.html",
     "title": "Interactive Explorations",
     "section": "",
-    "text": "Use the interactive map below to explore surveyed coral reef sites around the world. You can:\n\nZoom in by scrolling or clicking numbered clusters to focus on a specific coastline or island group.\nFilter by region using the layer menu in the top-right corner to toggle ocean regions on or off.\nClick any reef marker to pull up its site name, country, survey history, peak coral bleaching percentage, and peak heat stress (Degree Heating Weeks)."
+    "text": "Explore how coral bleaching has evolved across four decades of global monitoring. Hover over any point to inspect annual survey counts, average bleaching severity, and major climate milestones. Use the range slider at the bottom or drag across the chart to zoom into specific eras.\n\n\n\n\n\n\nThis interactive timeline maps annual coral bleaching severity alongside total survey records from 1980 through 2017. Red markers highlight major global bleaching milestones (1983, 1998, 2010, and 2016), point sizes reflect survey volumes, and the interactive slider allows smooth exploration across time."
+  },
+  {
+    "objectID": "interactive.html#bleaching-through-time-interactive-timeline",
+    "href": "interactive.html#bleaching-through-time-interactive-timeline",
+    "title": "Interactive Explorations",
+    "section": "",
+    "text": "Explore how coral bleaching has evolved across four decades of global monitoring. Hover over any point to inspect annual survey counts, average bleaching severity, and major climate milestones. Use the range slider at the bottom or drag across the chart to zoom into specific eras.\n\n\n\n\n\n\nThis interactive timeline maps annual coral bleaching severity alongside total survey records from 1980 through 2017. Red markers highlight major global bleaching milestones (1983, 1998, 2010, and 2016), point sizes reflect survey volumes, and the interactive slider allows smooth exploration across time."
   },
   {
     "objectID": "interactive.html#global-reef-survey-explorer",
     "href": "interactive.html#global-reef-survey-explorer",
     "title": "Interactive Explorations",
-    "section": "",
-    "text": "Use the interactive map below to explore surveyed coral reef sites around the world. You can:\n\nZoom in by scrolling or clicking numbered clusters to focus on a specific coastline or island group.\nFilter by region using the layer menu in the top-right corner to toggle ocean regions on or off.\nClick any reef marker to pull up its site name, country, survey history, peak coral bleaching percentage, and peak heat stress (Degree Heating Weeks)."
+    "section": "2. Global Reef Survey Explorer",
+    "text": "2. Global Reef Survey Explorer\nUse the interactive map below to explore surveyed coral reef sites around the world. You can:\n\nZoom in by scrolling or clicking numbered clusters to focus on a specific coastline or island group.\nFilter by region using the layer menu in the top-right corner to toggle ocean regions on or off.\nClick any reef marker to pull up its site name, country, survey history, peak coral bleaching percentage, and peak heat stress (Degree Heating Weeks)."
   },
   {
     "objectID": "interactive.html#coral-bleaching-photo-field-guide",
     "href": "interactive.html#coral-bleaching-photo-field-guide",
     "title": "Interactive Explorations",
-    "section": "2. Coral Bleaching Photo Field Guide",
-    "text": "2. Coral Bleaching Photo Field Guide\nClick any reef pin on the map below to view an underwater photograph of coral bleaching taken at that location, along with when it was captured and the marine heatwave event behind it."
-  },
-  {
-    "objectID": "interactive.html#other-examples",
-    "href": "interactive.html#other-examples",
-    "title": "Interactive Explorations",
-    "section": "Other Examples",
-    "text": "Other Examples\n\n\n\n\n\n\nOn the left, healthy elkhorn coral at Horseshoe Reef in the upper Florida Keys before last summer’s mass bleaching event. And on the right, bleached wild and outplanted staghorn and brain corals at Sombrero Key Reef in the middle Florida Keys in the summer of 2023.\n\n\n\n\n\n\n\nThe image above shows a healthy coral compared to a bleached coral. Coral bleaching events have caused a tremendous loss of ocean biodiversity in recent years; the Great Barrier Reef has seen four mass coral bleaching events since 2016."
+    "section": "3. Coral Bleaching Photo Field Guide",
+    "text": "3. Coral Bleaching Photo Field Guide\nClick any reef pin on the map below to view an underwater photograph of coral bleaching taken at that location, along with when it was captured and the marine heatwave event behind it."
   },
   {
     "objectID": "tourism.html",
@@ -81,7 +81,7 @@
     "href": "about.html#what-is-coral-bleaching",
     "title": "About",
     "section": "What Is Coral Bleaching?",
-    "text": "What Is Coral Bleaching?\nCorals live in a partnership with microscopic algae (zooxanthellae) inside their tissues that give corals their vibrant colors and supply most of their energy through photosynthesis. When corals become stressed—most often by unusually warm water—they expel these algae, turning ghostly white (“bleached”). Bleached corals are not immediately dead, and they can recover if conditions cool down in time, but prolonged bleaching starves them and increases mortality."
+    "text": "What Is Coral Bleaching?\nCorals live in a partnership with microscopic algae (zooxanthellae) inside their tissues that give corals their vibrant colors and supply most of their energy through photosynthesis. When corals become stressed—most often by unusually warm water—they expel these algae, turning ghostly white (“bleached”). Bleached corals are not immediately dead, and they can recover if conditions cool down in time, but prolonged bleaching starves them and increases mortality.\n\n\n\n\n\n\nOn the left, healthy elkhorn coral at Horseshoe Reef in the upper Florida Keys before last summer’s mass bleaching event. And on the right, bleached wild and outplanted staghorn and brain corals at Sombrero Key Reef in the middle Florida Keys in the summer of 2023.\n\n\n\n\n\n\n\nThe image above shows a healthy coral compared to a bleached coral. Coral bleaching events have caused a tremendous loss of ocean biodiversity in recent years; the Great Barrier Reef has seen four mass coral bleaching events since 2016."
   },
   {
     "objectID": "about.html#what-is-heat-stress",
@@ -105,17 +105,87 @@
     "text": "Citations and Sources\nThis website combines global coral bleaching records with regional tourism and travel infrastructure datasets across four major ocean regions:\n\nGlobal Coral Bleaching: Coral bleaching observations from 1963–2017, with modeled annual bleaching probabilities and heat stress metrics available for 1985–2017 (Zenodo Record 6780843).\nCaribbean Tourism: 2024 stayover visitor arrivals and annual growth rates by destination (Hope Research Group — Caribbean Tourism Statistics 2025).\nIndian Ocean Tourism: 2025 year-over-year changes across headline tourism indicators in India (India Tourism Data Portal — Ministry of Tourism).\nNorth Atlantic Travel Infrastructure: Geographic point-of-reference coordinates for airports, rail stations, and populated travel hubs (OpenTravelData).\nPacific Ocean Tourism: 2019–2022 monthly average international airline seat arrivals across Pacific Island destinations (World Bank Pacific Observatory — Tourism).\nFlorida Keys Bleaching Image; Credit: Ananda Ellis/NOAA (Climate.gov).\nGreat Barrier Reef Image (Biodiversity Facts)."
   },
   {
+    "objectID": "temporal-trends.html",
+    "href": "temporal-trends.html",
+    "title": "Temporal Trends in Global Coral Bleaching",
+    "section": "",
+    "text": "This page investigates how global coral bleaching observations and accumulated ocean heat stress have evolved from 1980 through 2017. By looking across decades and individual survey years, we can observe both the expansion of scientific monitoring and the intensifying impact of marine heatwaves."
+  },
+  {
+    "objectID": "temporal-trends.html#recorded-bleaching-observations-by-year-19802017",
+    "href": "temporal-trends.html#recorded-bleaching-observations-by-year-19802017",
+    "title": "Temporal Trends in Global Coral Bleaching",
+    "section": "1. Recorded Bleaching Observations by Year (1980–2017)",
+    "text": "1. Recorded Bleaching Observations by Year (1980–2017)\nThe line graph below shows the annual count of surveyed reef observations. Noticeable peaks coincide with the three historically recognized Global Coral Bleaching Events (1998, 2010, and 2015–2017).\n\n\n\n\n\n\n\n\n\nThis line graph tracks the total volume of documented coral reef surveys conducted worldwide each year between 1980 and 2017. It illustrates how coral monitoring transformed from sporadic, event-driven research in the 1980s into systematic global observation networks, with dramatic reporting surges aligning with major El Niño bleaching events in 1998, 2010, and 2015–2017."
+  },
+  {
+    "objectID": "temporal-trends.html#average-coral-bleaching-percentage-across-decades",
+    "href": "temporal-trends.html#average-coral-bleaching-percentage-across-decades",
+    "title": "Temporal Trends in Global Coral Bleaching",
+    "section": "2. Average Coral Bleaching Percentage Across Decades",
+    "text": "2. Average Coral Bleaching Percentage Across Decades\nThis bar chart compares the mean observed percentage of bleached coral across four decades.\n\n\n\n\n\n\n\n\n\nThis bar chart shows the average percentage of coral bleached across four distinct decades from the 1980s through the 2010s. The higher bleaching average in the 1980s stems from early historical reporting bias—when researchers predominantly conducted surveys in response to severe mortality events—whereas modern monitoring systematically records both healthy and stressed reefs."
+  },
+  {
+    "objectID": "temporal-trends.html#how-accumulated-ocean-heat-stress-relates-to-bleaching-over-time",
+    "href": "temporal-trends.html#how-accumulated-ocean-heat-stress-relates-to-bleaching-over-time",
+    "title": "Temporal Trends in Global Coral Bleaching",
+    "section": "3. How Accumulated Ocean Heat Stress Relates to Bleaching Over Time",
+    "text": "3. How Accumulated Ocean Heat Stress Relates to Bleaching Over Time\nCorals are sensitive to thermal anomalies. Scientists measure accumulated thermal stress using Degree Heating Weeks (DHW, °C-weeks), which factors in both how far ocean temperatures rise above the normal summer maximum and how many consecutive weeks that excess heat persists.\nIn this database, satellite-derived DHW records are available for the 2014–2017 Third Global Coral Bleaching Event, documenting over 12,600 paired heat stress and bleaching measurements:\n\n\n\n\n\n\n\n\n\nThis bar chart illustrates how coral bleaching severity directly corresponds with accumulated ocean heat stress (measured in Degree Heating Weeks) during the 2014–2017 global bleaching event. Average bleaching more than doubles once heat stress crosses NOAA’s Alert Level 1 threshold (4 °C-weeks), confirming that prolonged thermal stress is a key driver of severe mass bleaching.\nThe empirical observations confirm that thermal stress thresholds strongly predict bleaching outcomes: - Under no heat stress (0 DHW), baseline bleaching remains below 8%. - Crossing into Alert Level 1 (4–8 DHW) causes average observed bleaching to jump to 34.0%. - Under severe Alert Level 2 (8+ DHW) conditions, average bleaching reaches 37.9%, with widespread risk of irreversible coral mortality."
+  },
+  {
+    "objectID": "temporal-trends.html#key-patterns-and-observations",
+    "href": "temporal-trends.html#key-patterns-and-observations",
+    "title": "Temporal Trends in Global Coral Bleaching",
+    "section": "4. Key Patterns and Observations",
+    "text": "4. Key Patterns and Observations\nA closer look at the temporal data reveals three main takeaways:\n\nSurge in Survey Coverage: Recorded surveys expanded from 261 in the 1980s to over 23,600 in the 2010s, driven by the emergence of standardized global monitoring networks rather than an absence of reefs in earlier decades.\nThe 1980s Reporting Bias: The high 1980s average (30.3%) reflects historical bias—early scientists primarily surveyed severe die-offs—whereas modern programs monitor both healthy and stressed reefs (averaging ~14–16%).\nEl Niño Warming Waves: Sharp spikes in 1998, 2010, and 2016 demonstrate that major bleaching occurs in synchronized global waves when natural El Niño events compound background ocean warming."
+  },
+  {
+    "objectID": "case-studies.html",
+    "href": "case-studies.html",
+    "title": "Pacific Ocean Case Study",
+    "section": "",
+    "text": "The Pacific Ocean represents the largest and most data-rich marine region in the global coral bleaching dataset, comprising 19,658 survey observations (over 52% of all recorded data). Because the Pacific spans thousands of miles of open ocean, fringing reefs, and volcanic atolls, bleaching severity and heat stress vary markedly across its subregions.\nAll averages and metrics shown below are calculated directly from recorded Pacific reef surveys."
+  },
+  {
+    "objectID": "case-studies.html#pacific-reef-tourism-hotspots-map",
+    "href": "case-studies.html#pacific-reef-tourism-hotspots-map",
+    "title": "Pacific Ocean Case Study",
+    "section": "1. Pacific Reef & Tourism Hotspots Map",
+    "text": "1. Pacific Reef & Tourism Hotspots Map\nThe map below highlights key island destinations and coral reef systems across the Pacific. Every marker’s survey count, average bleaching percentage, and heat stress score are calculated directly from empirical records in the database. Use the layer control in the upper right to toggle between Pacific subregions.\n\n\n\n\n\n\nThis interactive map displays major coral reef destinations across the Pacific Ocean, categorized by subregion. Click any circle marker to view empirical survey counts, average coral bleaching percentages, satellite heat stress levels, and local tourism statistics."
+  },
+  {
+    "objectID": "case-studies.html#average-coral-bleaching-across-pacific-subregions",
+    "href": "case-studies.html#average-coral-bleaching-across-pacific-subregions",
+    "title": "Pacific Ocean Case Study",
+    "section": "2. Average Coral Bleaching Across Pacific Subregions",
+    "text": "2. Average Coral Bleaching Across Pacific Subregions\nThis bar chart compares empirical mean coral bleaching percentages across the four major Pacific subregions.\n\n\n\n\n\n\n\n\n\nThis bar chart compares average observed coral bleaching percentages across the four Pacific subregions. It reveals that Micronesia and Polynesia experienced higher average bleaching severity than Melanesia & Australia and the biodiverse Coral Triangle."
+  },
+  {
+    "objectID": "case-studies.html#accumulated-heat-stress-dhw-across-pacific-subregions",
+    "href": "case-studies.html#accumulated-heat-stress-dhw-across-pacific-subregions",
+    "title": "Pacific Ocean Case Study",
+    "section": "3. Accumulated Heat Stress (DHW) Across Pacific Subregions",
+    "text": "3. Accumulated Heat Stress (DHW) Across Pacific Subregions\nDegree Heating Weeks (DHW) measure sustained thermal stress. The chart below shows mean accumulated heat stress alongside maximum values recorded in each subregion.\n\n\n\n\n\n\n\n\n\nThis bar chart illustrates the average accumulated ocean heat stress (in Degree Heating Weeks) across Pacific subregions, along with maximum recorded values. Melanesia and Australia sustained the highest average thermal anomalies among surveyed Pacific regions."
+  },
+  {
+    "objectID": "case-studies.html#empirical-interpretation-pacific-bleaching-patterns",
+    "href": "case-studies.html#empirical-interpretation-pacific-bleaching-patterns",
+    "title": "Pacific Ocean Case Study",
+    "section": "4. Empirical Interpretation: Pacific Bleaching Patterns",
+    "text": "4. Empirical Interpretation: Pacific Bleaching Patterns\nAnalyzing the observational records reveals striking geographical variation across the Pacific basin:\n\nMelanesia & Australia (Highest Heat Stress: 4.63 DHW, 10.2% Bleaching):\nDominated by extensive survey efforts along the Great Barrier Reef (\\(n = 5,948\\)) and Fiji (\\(n = 526\\)), this subregion recorded the highest average thermal stress (4.63 °C-weeks). Repeated marine heatwaves have triggered localized severe events, though extensive offshore mixing and deeper reef passages keep the regional mean bleaching at 10.2%.\nMicronesia (Highest Observed Bleaching: 16.3%, 3.00 DHW):\nLow-lying atolls and isolated archipelagos (including Palau, Guam, and the Northern Marianas) show the highest mean bleaching in the Pacific (16.3%). With heat stress reaching extreme peaks of up to 25.8 °C-weeks, shallow lagoon corals face acute vulnerability during El Niño warming phases.\nPolynesia & Hawaii (15.2% Bleaching, 1.44 DHW):\nSurveys across Hawaii and French Polynesia document elevated average bleaching despite relatively low baseline heat stress (1.44 DHW). Subtropical reefs and isolated island systems show high sensitivity to even short thermal spikes.\nCoral Triangle (5.9% Bleaching, 1.20 DHW):\nEncompassing the biodiverse waters of the Philippines, Indonesia, and Malaysia (\\(n = 5,091\\)), the Coral Triangle exhibits the lowest average bleaching (5.9%) and moderate heat stress (1.20 DHW), benefiting from strong internal currents and ocean mixing.\n\n\nConnecting Observations to Pacific Island Tourism\nAs highlighted in the tourism analysis, small Pacific island economies (such as Fiji, Palau, Samoa, and Vanuatu) experienced severe economic shocks during pandemic travel pauses and have worked to rebuild their visitor arrivals. Healthy coral reefs provide the primary natural attraction for this recovery. These empirical records demonstrate that thermal stress threats vary greatly across the Pacific, making localized marine conservation and sustainable ecotourism pledges essential to safeguarding island livelihoods."
+  },
+  {
     "objectID": "index.html",
     "href": "index.html",
     "title": "Global Coral Reef & Bleaching Analysis",
     "section": "",
-    "text": "Each point compares a reef site’s heat stress (Degree Heating Weeks) with the percentage of coral bleached. The smoothed trend rises, showing that higher accumulated heat stress tends to be associated with more bleaching in these observations."
+    "text": "Coral reefs support over 25% of all marine life and sustain coastal tourism economies worldwide. Yet, as ocean temperatures rise, prolonged marine heatwaves force corals to expel the colorful symbiotic algae living in their tissues—a stress response known as coral bleaching.\nThis project investigates over 34,000 observational survey records from the Global Coral Bleaching Database alongside regional tourism metrics to explore how marine heat stress is transforming reefs across the globe."
   },
   {
-    "objectID": "index.html#high-resolution-global-mass-coral-bleaching-dataset-v2.0-zenodo.orgrecords6780843",
-    "href": "index.html#high-resolution-global-mass-coral-bleaching-dataset-v2.0-zenodo.orgrecords6780843",
+    "objectID": "index.html#global-thermal-stress-vs.-bleaching-severity",
+    "href": "index.html#global-thermal-stress-vs.-bleaching-severity",
     "title": "Global Coral Reef & Bleaching Analysis",
-    "section": "",
-    "text": "Each point compares a reef site’s heat stress (Degree Heating Weeks) with the percentage of coral bleached. The smoothed trend rises, showing that higher accumulated heat stress tends to be associated with more bleaching in these observations."
+    "section": "Global Thermal Stress vs. Bleaching Severity",
+    "text": "Global Thermal Stress vs. Bleaching Severity\n\n\n\n\n\n\n\n\n\nEach point compares a reef site’s heat stress (Degree Heating Weeks) with the percentage of coral bleached. The smoothed trend rises, showing that higher accumulated heat stress tends to be associated with more bleaching in these observations."
   }
 ]

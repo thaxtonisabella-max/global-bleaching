@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Pacific Ocean Case Study – Bleaching</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-977607561cd60f84a551947bb62c3781.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link href="site_libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+<script src="site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<link href="site_libs/leaflet-1.3.1/leaflet.css" rel="stylesheet">
+<script src="site_libs/leaflet-1.3.1/leaflet.js"></script>
+<link href="site_libs/leafletfix-1.0.0/leafletfix.css" rel="stylesheet">
+<script src="site_libs/proj4-2.6.2/proj4.min.js"></script>
+<script src="site_libs/Proj4Leaflet-1.0.1/proj4leaflet.js"></script>
+<link href="site_libs/rstudio_leaflet-1.3.1/rstudio_leaflet.css" rel="stylesheet">
+<script src="site_libs/leaflet-binding-2.2.3/leaflet.js"></script>
+<script src="site_libs/leaflet-providers-3.0.0/leaflet-providers.js"></script>
+<script src="site_libs/leaflet-providers-plugin-2.2.3/leaflet-providers-plugin.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Bleaching</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./tourism.html"> 
+<span class="menu-text">Analysis Comparisons</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./interactive.html"> 
+<span class="menu-text">Explorations</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./case-studies.html" aria-current="page"> 
+<span class="menu-text">Regional Case Studies</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./temporal-trends.html"> 
+<span class="menu-text">Temporal Trends</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#pacific-reef-tourism-hotspots-map" id="toc-pacific-reef-tourism-hotspots-map" class="nav-link active" data-scroll-target="#pacific-reef-tourism-hotspots-map">1. Pacific Reef &amp; Tourism Hotspots Map</a></li>
+  <li><a href="#average-coral-bleaching-across-pacific-subregions" id="toc-average-coral-bleaching-across-pacific-subregions" class="nav-link" data-scroll-target="#average-coral-bleaching-across-pacific-subregions">2. Average Coral Bleaching Across Pacific Subregions</a></li>
+  <li><a href="#accumulated-heat-stress-dhw-across-pacific-subregions" id="toc-accumulated-heat-stress-dhw-across-pacific-subregions" class="nav-link" data-scroll-target="#accumulated-heat-stress-dhw-across-pacific-subregions">3. Accumulated Heat Stress (DHW) Across Pacific Subregions</a></li>
+  <li><a href="#empirical-interpretation-pacific-bleaching-patterns" id="toc-empirical-interpretation-pacific-bleaching-patterns" class="nav-link" data-scroll-target="#empirical-interpretation-pacific-bleaching-patterns">4. Empirical Interpretation: Pacific Bleaching Patterns</a>
+  <ul class="collapse">
+  <li><a href="#connecting-observations-to-pacific-island-tourism" id="toc-connecting-observations-to-pacific-island-tourism" class="nav-link" data-scroll-target="#connecting-observations-to-pacific-island-tourism">Connecting Observations to Pacific Island Tourism</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Pacific Ocean Case Study</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>The Pacific Ocean represents the largest and most data-rich marine region in the global coral bleaching dataset, comprising <strong>19,658 survey observations</strong> (over 52% of all recorded data). Because the Pacific spans thousands of miles of open ocean, fringing reefs, and volcanic atolls, bleaching severity and heat stress vary markedly across its subregions.</p>
+<p>All averages and metrics shown below are calculated directly from recorded Pacific reef surveys.</p>
+<section id="pacific-reef-tourism-hotspots-map" class="level2">
+<h2 class="anchored" data-anchor-id="pacific-reef-tourism-hotspots-map">1. Pacific Reef &amp; Tourism Hotspots Map</h2>
+<p>The map below highlights key island destinations and coral reef systems across the Pacific. Every marker’s survey count, average bleaching percentage, and heat stress score are calculated directly from empirical records in the database. Use the layer control in the upper right to toggle between Pacific subregions.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="leaflet html-widget html-fill-item" id="htmlwidget-a7eb6aa0873446c415f2" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-a7eb6aa0873446c415f2">{"x":{"options":{"crs":{"crsClass":"L.CRS.EPSG3857","code":null,"proj4def":null,"projectedBounds":null,"options":{}},"preferCanvas":true},"calls":[{"method":"addProviderTiles","args":["Esri.WorldTopoMap",null,null,{"errorTileUrl":"","noWrap":false,"detectRetina":false}]},{"method":"addCircleMarkers","args":[[7.3419,13.4443],[134.4789,144.7937],10,null,"Micronesia",{"interactive":true,"className":"","stroke":true,"color":"#ffffff","weight":2,"opacity":0.5,"fill":true,"fillColor":"#ff7f00","fillOpacity":0.9},null,null,["<div style='min-width: 220px;'><h5 style='margin:0 0 4px 0; color:#1a365d; font-size:1.05em;'>Palau (Rock Islands)<\/h5><p style='margin:0 0 6px 0; font-size:0.85em; color:#555;'><strong>Subregion:<\/strong> Micronesia<\/p><hr style='margin:4px 0;'/><p style='margin:3px 0; font-size:0.85em;'><strong>Surveys Analyzed:<\/strong> 239<\/p><p style='margin:3px 0; font-size:0.85em;'><strong>Observed Bleaching:<\/strong> 15.6%<\/p><p style='margin:3px 0; font-size:0.85em;'><strong>Observed Heat Stress:<\/strong> 2.6 °C-weeks<\/p><p style='margin:3px 0; font-size:0.85em;'><strong>Tourism Indicator:<\/strong> Strict visitor eco-pledge model<\/p><\/div>","<div style='min-width: 220px;'><h5 style='margin:0 0 4px 0; color:#1a365d; font-size:1.05em;'>Guam (Tumon Bay)<\/h5><p style='margin:0 0 6px 0; font-size:0.85em; color:#555;'><strong>Subregion:<\/strong> Micronesia<\/p><hr style='margin:4px 0;'/><p style='margin:3px 0; font-size:0.85em;'><strong>Surveys Analyzed:<\/strong> 247<\/p><p style='margin:3px 0; font-size:0.85em;'><strong>Observed Bleaching:<\/strong> 27.8%<\/p><p style='margin:3px 0; font-size:0.85em;'><strong>Observed Heat Stress:<\/strong> 4.3 °C-weeks<\/p><p style='margin:3px 0; font-size:0.85em;'><strong>Tourism Indicator:<\/strong> 1.5M annual visitors pre-pandemic<\/p><\/div>"],null,["Palau (Rock Islands) (15.6% observed bleaching)","Guam (Tumon Bay) (27.8% observed bleaching)"],{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addCircleMarkers","args":[[21.3069,-17.5388,-14.2756],[-157.8583,-149.8295,-170.702],10,null,"Polynesia & Hawaii",{"interactive":true,"className":"","stroke":true,"color":"#ffffff","weight":2,"opacity":0.5,"fill":true,"fillColor":"#984ea3","fillOpacity":0.9},null,null,["<div style='min-width: 220px;'><h5 style='margin:0 0 4px 0; color:#1a365d; font-size:1.05em;'>Hawaii (Oahu & Maui)<\/h5><p style='margin:0 0 6px 0; font-size:0.85em; color:#555;'><strong>Subregion:<\/strong> Polynesia & Hawaii<\/p><hr style='margin:4px 0;'/><p style='margin:3px 0; font-size:0.85em;'><strong>Surveys Analyzed:<\/strong> 1685<\/p><p style='margin:3px 0; font-size:0.85em;'><strong>Observed Bleaching:<\/strong> 18.7%<\/p><p style='margin:3px 0; font-size:0.85em;'><strong>Observed Heat Stress:<\/strong> 1.3 °C-weeks<\/p><p style='margin:3px 0; font-size:0.85em;'><strong>Tourism Indicator:<\/strong> Over 9M annual visitors across islands<\/p><\/div>","<div style='min-width: 220px;'><h5 style='margin:0 0 4px 0; color:#1a365d; font-size:1.05em;'>French Polynesia (Moorea & Tahiti)<\/h5><p style='margin:0 0 6px 0; font-size:0.85em; color:#555;'><strong>Subregion:<\/strong> Polynesia & Hawaii<\/p><hr style='margin:4px 0;'/><p style='margin:3px 0; font-size:0.85em;'><strong>Surveys Analyzed:<\/strong> 900<\/p><p style='margin:3px 0; font-size:0.85em;'><strong>Observed Bleaching:<\/strong> 8.1%<\/p><p style='margin:3px 0; font-size:0.85em;'><strong>Observed Heat Stress:<\/strong> 0.9 °C-weeks<\/p><p style='margin:3px 0; font-size:0.85em;'><strong>Tourism Indicator:<\/strong> 300k luxury & lagoon ecotourists<\/p><\/div>","<div style='min-width: 220px;'><h5 style='margin:0 0 4px 0; color:#1a365d; font-size:1.05em;'>American Samoa (Tutuila)<\/h5><p style='margin:0 0 6px 0; font-size:0.85em; color:#555;'><strong>Subregion:<\/strong> Polynesia & Hawaii<\/p><hr style='margin:4px 0;'/><p style='margin:3px 0; font-size:0.85em;'><strong>Surveys Analyzed:<\/strong> 128<\/p><p style='margin:3px 0; font-size:0.85em;'><strong>Observed Bleaching:<\/strong> 17.7%<\/p><p style='margin:3px 0; font-size:0.85em;'><strong>Observed Heat Stress:<\/strong> 4.9 °C-weeks<\/p><p style='margin:3px 0; font-size:0.85em;'><strong>Tourism Indicator:<\/strong> National marine sanctuary & cultural fishing<\/p><\/div>"],null,["Hawaii (Oahu &amp; Maui) (18.7% observed bleaching)","French Polynesia (Moorea &amp; Tahiti) (8.1% observed bleaching)","American Samoa (Tutuila) (17.7% observed bleaching)"],{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addCircleMarkers","args":[[-16.9203,-17.7667,-5.55,-8.5],[145.771,177.3833,150.15,158],10,null,"Melanesia & Australia",{"interactive":true,"className":"","stroke":true,"color":"#ffffff","weight":2,"opacity":0.5,"fill":true,"fillColor":"#377eb8","fillOpacity":0.9},null,null,["<div style='min-width: 220px;'><h5 style='margin:0 0 4px 0; color:#1a365d; font-size:1.05em;'>Great Barrier Reef<\/h5><p style='margin:0 0 6px 0; font-size:0.85em; color:#555;'><strong>Subregion:<\/strong> Melanesia & Australia<\/p><hr style='margin:4px 0;'/><p style='margin:3px 0; font-size:0.85em;'><strong>Surveys Analyzed:<\/strong> 5948<\/p><p style='margin:3px 0; font-size:0.85em;'><strong>Observed Bleaching:<\/strong> 12.1%<\/p><p style='margin:3px 0; font-size:0.85em;'><strong>Observed Heat Stress:<\/strong> 4.6 °C-weeks<\/p><p style='margin:3px 0; font-size:0.85em;'><strong>Tourism Indicator:<\/strong> Over 2M annual marine tourists<\/p><\/div>","<div style='min-width: 220px;'><h5 style='margin:0 0 4px 0; color:#1a365d; font-size:1.05em;'>Fiji (Mamanuca & Coral Coast)<\/h5><p style='margin:0 0 6px 0; font-size:0.85em; color:#555;'><strong>Subregion:<\/strong> Melanesia & Australia<\/p><hr style='margin:4px 0;'/><p style='margin:3px 0; font-size:0.85em;'><strong>Surveys Analyzed:<\/strong> 526<\/p><p style='margin:3px 0; font-size:0.85em;'><strong>Observed Bleaching:<\/strong> 10%<\/p><p style='margin:3px 0; font-size:0.85em;'><strong>Observed Heat Stress:<\/strong> 4.1 °C-weeks<\/p><p style='margin:3px 0; font-size:0.85em;'><strong>Tourism Indicator:<\/strong> ~800k annual visitors post-reopening<\/p><\/div>","<div style='min-width: 220px;'><h5 style='margin:0 0 4px 0; color:#1a365d; font-size:1.05em;'>Papua New Guinea (Kimbe Bay)<\/h5><p style='margin:0 0 6px 0; font-size:0.85em; color:#555;'><strong>Subregion:<\/strong> Melanesia & Australia<\/p><hr style='margin:4px 0;'/><p style='margin:3px 0; font-size:0.85em;'><strong>Surveys Analyzed:<\/strong> 111<\/p><p style='margin:3px 0; font-size:0.85em;'><strong>Observed Bleaching:<\/strong> 8.2%<\/p><p style='margin:3px 0; font-size:0.85em;'><strong>Observed Heat Stress:<\/strong> 2.6 °C-weeks<\/p><p style='margin:3px 0; font-size:0.85em;'><strong>Tourism Indicator:<\/strong> Niche diving & liveaboard ecotourism<\/p><\/div>","<div style='min-width: 220px;'><h5 style='margin:0 0 4px 0; color:#1a365d; font-size:1.05em;'>Solomon Islands (Marovo Lagoon)<\/h5><p style='margin:0 0 6px 0; font-size:0.85em; color:#555;'><strong>Subregion:<\/strong> Melanesia & Australia<\/p><hr style='margin:4px 0;'/><p style='margin:3px 0; font-size:0.85em;'><strong>Surveys Analyzed:<\/strong> 232<\/p><p style='margin:3px 0; font-size:0.85em;'><strong>Observed Bleaching:<\/strong> 0.9%<\/p><p style='margin:3px 0; font-size:0.85em;'><strong>Observed Heat Stress:<\/strong> 1.9 °C-weeks<\/p><p style='margin:3px 0; font-size:0.85em;'><strong>Tourism Indicator:<\/strong> Community-managed marine ecotourism<\/p><\/div>"],null,["Great Barrier Reef (12.1% observed bleaching)","Fiji (Mamanuca &amp; Coral Coast) (10% observed bleaching)","Papua New Guinea (Kimbe Bay) (8.2% observed bleaching)","Solomon Islands (Marovo Lagoon) (0.9% observed bleaching)"],{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addCircleMarkers","args":[[11,-2.5],[123,120],10,null,"Coral Triangle",{"interactive":true,"className":"","stroke":true,"color":"#ffffff","weight":2,"opacity":0.5,"fill":true,"fillColor":"#4daf4a","fillOpacity":0.9},null,null,["<div style='min-width: 220px;'><h5 style='margin:0 0 4px 0; color:#1a365d; font-size:1.05em;'>Philippines (Coral Triangle)<\/h5><p style='margin:0 0 6px 0; font-size:0.85em; color:#555;'><strong>Subregion:<\/strong> Coral Triangle<\/p><hr style='margin:4px 0;'/><p style='margin:3px 0; font-size:0.85em;'><strong>Surveys Analyzed:<\/strong> 1711<\/p><p style='margin:3px 0; font-size:0.85em;'><strong>Observed Bleaching:<\/strong> 9.7%<\/p><p style='margin:3px 0; font-size:0.85em;'><strong>Observed Heat Stress:<\/strong> 0.3 °C-weeks<\/p><p style='margin:3px 0; font-size:0.85em;'><strong>Tourism Indicator:<\/strong> 5M+ coastal & island visitors<\/p><\/div>","<div style='min-width: 220px;'><h5 style='margin:0 0 4px 0; color:#1a365d; font-size:1.05em;'>Indonesia (Coral Triangle)<\/h5><p style='margin:0 0 6px 0; font-size:0.85em; color:#555;'><strong>Subregion:<\/strong> Coral Triangle<\/p><hr style='margin:4px 0;'/><p style='margin:3px 0; font-size:0.85em;'><strong>Surveys Analyzed:<\/strong> 874<\/p><p style='margin:3px 0; font-size:0.85em;'><strong>Observed Bleaching:<\/strong> 6.2%<\/p><p style='margin:3px 0; font-size:0.85em;'><strong>Observed Heat Stress:<\/strong> 2.1 °C-weeks<\/p><p style='margin:3px 0; font-size:0.85em;'><strong>Tourism Indicator:<\/strong> World biodiversity epicenter & dive hubs<\/p><\/div>"],null,["Philippines (Coral Triangle) (9.7% observed bleaching)","Indonesia (Coral Triangle) (6.2% observed bleaching)"],{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addLayersControl","args":[[],["Micronesia","Polynesia & Hawaii","Melanesia & Australia","Coral Triangle"],{"collapsed":false,"autoZIndex":true,"position":"topright"}]},{"method":"addLegend","args":[{"colors":["#ff7f00","#984ea3","#377eb8","#4daf4a"],"labels":["Micronesia","Polynesia & Hawaii","Melanesia & Australia","Coral Triangle"],"na_color":null,"na_label":"NA","opacity":0.9,"position":"bottomright","type":"unknown","title":"Pacific Subregion","extra":null,"layerId":null,"className":"info legend","group":null}]}],"setView":[[-2,165],3,[]],"limits":{"lat":[-17.7667,21.3069],"lng":[-170.702,177.3833]}},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<p>This interactive map displays major coral reef destinations across the Pacific Ocean, categorized by subregion. Click any circle marker to view empirical survey counts, average coral bleaching percentages, satellite heat stress levels, and local tourism statistics.</p>
+</section>
+<section id="average-coral-bleaching-across-pacific-subregions" class="level2">
+<h2 class="anchored" data-anchor-id="average-coral-bleaching-across-pacific-subregions">2. Average Coral Bleaching Across Pacific Subregions</h2>
+<p>This bar chart compares empirical mean coral bleaching percentages across the four major Pacific subregions.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="case-studies_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>This bar chart compares average observed coral bleaching percentages across the four Pacific subregions. It reveals that Micronesia and Polynesia experienced higher average bleaching severity than Melanesia &amp; Australia and the biodiverse Coral Triangle.</p>
+</section>
+<section id="accumulated-heat-stress-dhw-across-pacific-subregions" class="level2">
+<h2 class="anchored" data-anchor-id="accumulated-heat-stress-dhw-across-pacific-subregions">3. Accumulated Heat Stress (DHW) Across Pacific Subregions</h2>
+<p>Degree Heating Weeks (DHW) measure sustained thermal stress. The chart below shows mean accumulated heat stress alongside maximum values recorded in each subregion.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="case-studies_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>This bar chart illustrates the average accumulated ocean heat stress (in Degree Heating Weeks) across Pacific subregions, along with maximum recorded values. Melanesia and Australia sustained the highest average thermal anomalies among surveyed Pacific regions.</p>
+</section>
+<section id="empirical-interpretation-pacific-bleaching-patterns" class="level2">
+<h2 class="anchored" data-anchor-id="empirical-interpretation-pacific-bleaching-patterns">4. Empirical Interpretation: Pacific Bleaching Patterns</h2>
+<p>Analyzing the observational records reveals striking geographical variation across the Pacific basin:</p>
+<ul>
+<li><p><strong>Melanesia &amp; Australia (Highest Heat Stress: 4.63 DHW, 10.2% Bleaching):</strong><br>
+Dominated by extensive survey efforts along the Great Barrier Reef (<span class="math inline">\(n = 5,948\)</span>) and Fiji (<span class="math inline">\(n = 526\)</span>), this subregion recorded the highest average thermal stress (4.63 °C-weeks). Repeated marine heatwaves have triggered localized severe events, though extensive offshore mixing and deeper reef passages keep the regional mean bleaching at 10.2%.</p></li>
+<li><p><strong>Micronesia (Highest Observed Bleaching: 16.3%, 3.00 DHW):</strong><br>
+Low-lying atolls and isolated archipelagos (including Palau, Guam, and the Northern Marianas) show the highest mean bleaching in the Pacific (16.3%). With heat stress reaching extreme peaks of up to 25.8 °C-weeks, shallow lagoon corals face acute vulnerability during El Niño warming phases.</p></li>
+<li><p><strong>Polynesia &amp; Hawaii (15.2% Bleaching, 1.44 DHW):</strong><br>
+Surveys across Hawaii and French Polynesia document elevated average bleaching despite relatively low baseline heat stress (1.44 DHW). Subtropical reefs and isolated island systems show high sensitivity to even short thermal spikes.</p></li>
+<li><p><strong>Coral Triangle (5.9% Bleaching, 1.20 DHW):</strong><br>
+Encompassing the biodiverse waters of the Philippines, Indonesia, and Malaysia (<span class="math inline">\(n = 5,091\)</span>), the Coral Triangle exhibits the lowest average bleaching (5.9%) and moderate heat stress (1.20 DHW), benefiting from strong internal currents and ocean mixing.</p></li>
+</ul>
+<section id="connecting-observations-to-pacific-island-tourism" class="level3">
+<h3 class="anchored" data-anchor-id="connecting-observations-to-pacific-island-tourism">Connecting Observations to Pacific Island Tourism</h3>
+<p>As highlighted in the tourism analysis, small Pacific island economies (such as Fiji, Palau, Samoa, and Vanuatu) experienced severe economic shocks during pandemic travel pauses and have worked to rebuild their visitor arrivals. Healthy coral reefs provide the primary natural attraction for this recovery. These empirical records demonstrate that thermal stress threats vary greatly across the Pacific, making localized marine conservation and sustainable ecotourism pledges essential to safeguarding island livelihoods.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/thaxtonisabella-max\.github\.io\/global-bleaching\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Global Coral Bleaching &amp; Ocean Trends</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Zenodo 6780843 &amp; NOAA Coral Reef Watch</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
