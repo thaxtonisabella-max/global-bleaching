@@ -18,11 +18,26 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Page Background & Overall Tone */
+/* Page Background with Fixed Reef Image */
 body {
-  background: linear-gradient(180deg, #f0f7f8 0%, #fbfdfd 240px, #ffffff 100%);
+  background-image: linear-gradient(rgba(9, 44, 62, 0.45), rgba(9, 44, 62, 0.45)), url("background-reef.png");
+  background-size: cover;
+  background-position: center center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
   color: #1a2e3b;
   min-height: 100vh;
+}
+
+/* Semi-translucent content card to maintain crisp text and plot readability */
+main.content {
+  background-color: rgba(255, 255, 255, 0.95);
+  padding: 2.2rem 2.5rem;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(9, 44, 62, 0.18);
+  margin-top: 1.5rem;
+  margin-bottom: 2rem;
+  backdrop-filter: blur(4px);
 }
 
 /* Give headings breathing room below the fixed navbar when scrolled into view */
@@ -112,11 +127,13 @@ a:hover {
 
 /* Table of Contents */
 #TOC {
-  background-color: rgba(85, 185, 176, 0.08);
-  border: 1px solid rgba(85, 185, 176, 0.3);
+  background-color: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(85, 185, 176, 0.4);
   border-left: 4px solid var(--sea-glass);
-  border-radius: 8px;
+  border-radius: 10px;
   padding: 14px;
+  box-shadow: 0 4px 16px rgba(9, 44, 62, 0.12);
+  backdrop-filter: blur(4px);
 }
 
 #TOC .toc-title {

@@ -38,3 +38,4 @@ This website combines global coral bleaching records with regional tourism and t
 - **Pacific Ocean Tourism:** 2019–2022 monthly average international airline seat arrivals across Pacific Island destinations ([World Bank Pacific Observatory — Tourism](https://worldbank.github.io/pacific-observatory/tourism/aviation_eda.html)).
 - **Florida Keys Bleaching Image; Credit: Ananda Ellis/NOAA** ([Climate.gov](https://www.climate.gov/media/16043?utm_source=chatgpt.com)).
 - **Great Barrier Reef Image** ([Biodiversity Facts](https://www.biodiversityfacts.com/biodiversity-loss-in-pictures-observation-of-global-loss-of-biodiversity/)).
+- **Coral Reef Background Image** ([Catraca Livre](https://catracalivre.com.br/noticias/coral-e-uma-planta-ou-um-animal-revelando-os-segredos-do-mar/?utm_source=chatgpt.com)).
