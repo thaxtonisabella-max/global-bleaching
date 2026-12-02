@@ -11,6 +11,8 @@ website:
         text: Analysis Comparisons
       - href: interactive.qmd
         text: Explorations
+      - href: case-studies.qmd
+        text: Regional Case Studies
       - about.qmd
 
 format:

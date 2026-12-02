@@ -1,0 +1,224 @@
+---
+title: "Regional Case Studies"
+format: html
+execute:
+  echo: false
+  message: false
+  warning: false
+---
+
+```{r}
+library(tidyverse)
+library(leaflet)
+library(scales)
+
+# Distinct color palette per ocean region: Caribbean = Orange, Indian Ocean = Green, Pacific = Blue
+region_colors <- c(
+  "Caribbean" = "#ff7f00",
+  "Indian Ocean" = "#33a02c",
+  "Pacific Ocean" = "#1f78b4"
+)
+```
+
+This page analyzes coral bleaching observations and accumulated heat stress across three ocean regions: the **Caribbean**, the **Indian Ocean**, and the **Pacific Ocean**. All averages and summary statistics presented below are calculated directly from the recorded reef survey observations in the global database.
+
+```{r}
+# Load global bleaching observations and standardize ocean regions
+bleach_data <- read_csv("data/zenodo_6780843.csv", show_col_types = FALSE) |>
+  mutate(
+    region = if_else(OCEAN_REGION == "NA Pacific Ocean", "Pacific Ocean", OCEAN_REGION),
+    dhw = as.numeric(CRW_DHW)
+  ) |>
+  filter(region %in% c("Caribbean", "Indian Ocean", "Pacific Ocean"))
+
+# Calculate regional averages directly from actual survey records
+regional_bleaching <- bleach_data |>
+  filter(!is.na(PCT_BLEACHED), PCT_BLEACHED >= 0, PCT_BLEACHED <= 100) |>
+  summarize(
+    n_bleach = n(),
+    avg_bleaching = mean(PCT_BLEACHED),
+    median_bleaching = median(PCT_BLEACHED),
+    .by = region
+  )
+
+regional_dhw <- bleach_data |>
+  filter(!is.na(dhw), dhw >= 0) |>
+  summarize(
+    n_dhw = n(),
+    avg_dhw = mean(dhw),
+    max_dhw = max(dhw),
+    .by = region
+  )
+
+# Combine into a single regional summary table
+regional_stats <- left_join(regional_bleaching, regional_dhw, by = "region") |>
+  mutate(region = fct_reorder(region, avg_bleaching, .desc = TRUE))
+```
+
+## 1. Regional Bleaching & Coastal Tourism Hotspots
+
+The map below highlights major coastal centers across the Caribbean, Indian Ocean, and Pacific Ocean. Bleaching percentages and heat stress values in each popup are computed directly from the survey observations recorded for that area. Use the layer checkboxes in the top right to filter by ocean region.
+
+```{r}
+# Destinations of interest with their geographic coordinates and tourism context
+hubs_meta <- tribble(
+  ~destination, ~country_match, ~region, ~lat, ~lng, ~tourism_stat,
+  "Mesoamerican Reef (Yucatan)", "Mexico", "Caribbean", 20.6296, -87.0739, "9.5M stayover visitors (2024)",
+  "The Bahamas", "Bahamas", "Caribbean", 25.0343, -77.3963, "4.0M stayover arrivals (2024)",
+  "Florida Keys / U.S. Caribbean", "United States", "Caribbean", 24.6267, -81.1103, "High-density coastal marine recreation",
+  "Maldives Atolls", "Maldives", "Indian Ocean", 4.1755, 73.5093, "1.8M international arrivals",
+  "Lakshadweep & Andaman", "India", "Indian Ocean", 10.5667, 72.6417, "Surging domestic coastal travel (+9.2%)",
+  "Seychelles", "Seychelles", "Indian Ocean", -4.6796, 55.4920, "350k luxury ecotourists",
+  "Fiji", "Fiji", "Pacific Ocean", -17.7667, 177.3833, "~800k annual visitors post-reopening",
+  "Palau", "Palau", "Pacific Ocean", 7.3419, 134.4789, "Strict visitor eco-pledge model",
+  "Great Barrier Reef", "Australia", "Pacific Ocean", -16.9203, 145.7710, "Over 2M annual marine tourists"
+)
+
+# Compute actual observed metrics directly from survey records for each destination
+hub_obs <- bleach_data |>
+  filter(COUNTRY %in% hubs_meta$country_match) |>
+  summarize(
+    obs_count = n(),
+    avg_bleach = round(mean(PCT_BLEACHED[!is.na(PCT_BLEACHED) & PCT_BLEACHED >= 0 & PCT_BLEACHED <= 100]), 1),
+    avg_dhw = round(mean(dhw[!is.na(dhw) & dhw >= 0]), 1),
+    .by = c(region, COUNTRY)
+  )
+
+case_hubs <- hubs_meta |>
+  left_join(hub_obs, by = c("region", "country_match" = "COUNTRY")) |>
+  mutate(
+    popup_content = paste0(
+      "<div style='min-width: 220px;'>",
+      "<h5 style='margin:0 0 4px 0; color:#1a365d; font-size:1.05em;'>", destination, "</h5>",
+      "<p style='margin:0 0 6px 0; font-size:0.85em; color:#555;'><strong>Region:</strong> ", region, "</p>",
+      "<hr style='margin:4px 0;'/>",
+      "<p style='margin:3px 0; font-size:0.85em;'><strong>Surveys Analyzed:</strong> ", obs_count, "</p>",
+      "<p style='margin:3px 0; font-size:0.85em;'><strong>Observed Bleaching:</strong> ", avg_bleach, "%</p>",
+      "<p style='margin:3px 0; font-size:0.85em;'><strong>Observed Heat Stress:</strong> ", avg_dhw, " °C-weeks</p>",
+      "<p style='margin:3px 0; font-size:0.85em;'><strong>Tourism Indicator:</strong> ", tourism_stat, "</p>",
+      "</div>"
+    )
+  )
+
+map <- leaflet(options = leafletOptions(preferCanvas = TRUE)) |>
+  addProviderTiles(providers$Esri.WorldTopoMap) |>
+  setView(lng = 20, lat = 10, zoom = 2)
+
+for (reg in names(region_colors)) {
+  sub_data <- case_hubs |> filter(region == reg)
+  map <- map |>
+    addCircleMarkers(
+      data = sub_data,
+      lng = ~lng,
+      lat = ~lat,
+      radius = 9,
+      stroke = TRUE,
+      weight = 2,
+      color = "#ffffff",
+      fillColor = region_colors[reg],
+      fillOpacity = 0.9,
+      popup = ~popup_content,
+      label = ~paste0(destination, " (", avg_bleach, "% observed bleaching)"),
+      group = reg
+    )
+}
+
+map |>
+  addLayersControl(
+    overlayGroups = names(region_colors),
+    options = layersControlOptions(collapsed = FALSE)
+  ) |>
+  addLegend(
+    position = "bottomright",
+    colors = unname(region_colors),
+    labels = names(region_colors),
+    title = "Ocean Region",
+    opacity = 0.9
+  )
+```
+
+## 2. Average Coral Bleaching by Region
+
+This bar chart displays the mean coral bleaching percentage calculated across all recorded survey observations in each region (12,945 surveys in the Caribbean, 2,397 in the Indian Ocean, and 15,831 in the Pacific Ocean).
+
+```{r}
+ggplot(regional_stats, aes(x = region, y = avg_bleaching, fill = region)) +
+  geom_col(width = 0.55, show.legend = FALSE) +
+  geom_text(
+    aes(label = paste0(round(avg_bleaching, 1), "%\n(n = ", scales::comma(n_bleach), ")")),
+    vjust = -0.3,
+    size = 4,
+    fontface = "bold",
+    lineheight = 0.9
+  ) +
+  scale_y_continuous(
+    labels = label_percent(scale = 1),
+    limits = c(0, 27),
+    expand = expansion(mult = c(0, 0.1))
+  ) +
+  scale_fill_manual(values = region_colors) +
+  labs(
+    title = "Empirical Average Coral Bleaching Severity by Ocean Region",
+    subtitle = "Calculated across all valid survey records of coral bleaching percentage",
+    x = NULL,
+    y = "Average Coral Bleached (%)",
+    caption = "Source: Global Coral Bleaching Database (Zenodo Record 6780843)"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    panel.grid.major.x = element_blank(),
+    plot.title = element_text(face = "bold")
+  )
+```
+
+## 3. Accumulated Heat Stress (DHW) by Region
+
+Degree Heating Weeks (DHW) quantify the accumulated heat stress experienced by corals over a rolling 12-week window. The chart below shows the mean DHW calculated across all available satellite-linked survey records for each ocean basin.
+
+```{r}
+dhw_stats <- regional_stats |>
+  mutate(region = fct_reorder(region, avg_dhw, .desc = TRUE))
+
+ggplot(dhw_stats, aes(x = region, y = avg_dhw, fill = region)) +
+  geom_col(width = 0.55, show.legend = FALSE) +
+  geom_text(
+    aes(label = paste0(round(avg_dhw, 2), " °C-wks\n(max ", round(max_dhw, 1), ", n = ", scales::comma(n_dhw), ")")),
+    vjust = -0.3,
+    size = 3.6,
+    lineheight = 0.9
+  ) +
+  scale_y_continuous(
+    limits = c(0, 4.5),
+    expand = expansion(mult = c(0, 0.15))
+  ) +
+  scale_fill_manual(values = region_colors) +
+  labs(
+    title = "Empirical Mean Accumulated Heat Stress (Degree Heating Weeks)",
+    subtitle = "Indian and Pacific Ocean surveys recorded higher average and maximum thermal stress",
+    x = NULL,
+    y = "Average Degree Heating Weeks (°C-weeks)",
+    caption = "Source: NOAA Coral Reef Watch / Zenodo Record 6780843"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    panel.grid.major.x = element_blank(),
+    plot.title = element_text(face = "bold")
+  )
+```
+
+## 4. Empirical Interpretation & Regional Context
+
+Calculating averages directly from the observational records reveals clear differences across the three ocean basins:
+
+- **Caribbean (Mean Bleaching: 20.3%, Mean DHW: 1.55 °C-weeks):**  
+  Caribbean reefs exhibit the highest regional average bleaching percentage (20.3% across 12,945 survey records), despite experiencing lower average accumulated heat stress (1.55 °C-weeks across 5,416 records). This pattern indicates that Caribbean coral communities frequently bleach at lower thermal thresholds, likely influenced by the enclosed geography of the Caribbean basin and baseline ecological vulnerability.
+
+- **Indian Ocean (Mean Bleaching: 15.0%, Mean DHW: 3.41 °C-weeks):**  
+  Surveys across the Indian Ocean record the highest mean heat stress (3.41 °C-weeks across 1,632 records) and substantial average bleaching (15.0% across 2,397 records). Strong basin-wide warming events periodically push large swaths of shallow fringing reefs and atolls past their thermal tipping points.
+
+- **Pacific Ocean (Mean Bleaching: 11.7%, Mean DHW: 3.23 °C-weeks):**  
+  The Pacific Ocean contains the largest number of survey records (15,831 bleaching observations) and exhibits a lower regional average bleaching percentage (11.7%). Because the Pacific spans a vast geographic area with many remote and well-flushed reef tracts, broad regional averages remain moderate even though localized marine heatwaves reach severe peaks (maximum observed DHW of 30.1 °C-weeks).
+
+### Distinguishing Ecological Drivers from Tourism Exposure
+
+It is important to emphasize that **coral bleaching is driven by marine heatwaves and thermal stress, not by tourism numbers**. Tourism levels do not determine bleaching rates; rather, tourism statistics highlight the *socioeconomic exposure* of each region. In areas with high tourist visitation—such as the Caribbean and major Pacific island destinations—coral degradation carries severe economic and cultural consequences for coastal livelihoods that rely on healthy reef ecosystems.

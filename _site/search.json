@@ -105,6 +105,41 @@
     "text": "Citations and Sources\nThis website combines global coral bleaching records with regional tourism and travel infrastructure datasets across four major ocean regions:\n\nGlobal Coral Bleaching: Coral bleaching observations from 1963–2017, with modeled annual bleaching probabilities and heat stress metrics available for 1985–2017 (Zenodo Record 6780843).\nCaribbean Tourism: 2024 stayover visitor arrivals and annual growth rates by destination (Hope Research Group — Caribbean Tourism Statistics 2025).\nIndian Ocean Tourism: 2025 year-over-year changes across headline tourism indicators in India (India Tourism Data Portal — Ministry of Tourism).\nNorth Atlantic Travel Infrastructure: Geographic point-of-reference coordinates for airports, rail stations, and populated travel hubs (OpenTravelData).\nPacific Ocean Tourism: 2019–2022 monthly average international airline seat arrivals across Pacific Island destinations (World Bank Pacific Observatory — Tourism).\nFlorida Keys Bleaching Image; Credit: Ananda Ellis/NOAA (Climate.gov).\nGreat Barrier Reef Image (Biodiversity Facts)."
   },
   {
+    "objectID": "case-studies.html",
+    "href": "case-studies.html",
+    "title": "Regional Case Studies",
+    "section": "",
+    "text": "This page analyzes coral bleaching observations and accumulated heat stress across three ocean regions: the Caribbean, the Indian Ocean, and the Pacific Ocean. All averages and summary statistics presented below are calculated directly from the recorded reef survey observations in the global database."
+  },
+  {
+    "objectID": "case-studies.html#regional-bleaching-coastal-tourism-hotspots",
+    "href": "case-studies.html#regional-bleaching-coastal-tourism-hotspots",
+    "title": "Regional Case Studies",
+    "section": "1. Regional Bleaching & Coastal Tourism Hotspots",
+    "text": "1. Regional Bleaching & Coastal Tourism Hotspots\nThe map below highlights major coastal centers across the Caribbean, Indian Ocean, and Pacific Ocean. Bleaching percentages and heat stress values in each popup are computed directly from the survey observations recorded for that area. Use the layer checkboxes in the top right to filter by ocean region."
+  },
+  {
+    "objectID": "case-studies.html#average-coral-bleaching-by-region",
+    "href": "case-studies.html#average-coral-bleaching-by-region",
+    "title": "Regional Case Studies",
+    "section": "2. Average Coral Bleaching by Region",
+    "text": "2. Average Coral Bleaching by Region\nThis bar chart displays the mean coral bleaching percentage calculated across all recorded survey observations in each region (12,945 surveys in the Caribbean, 2,397 in the Indian Ocean, and 15,831 in the Pacific Ocean)."
+  },
+  {
+    "objectID": "case-studies.html#accumulated-heat-stress-dhw-by-region",
+    "href": "case-studies.html#accumulated-heat-stress-dhw-by-region",
+    "title": "Regional Case Studies",
+    "section": "3. Accumulated Heat Stress (DHW) by Region",
+    "text": "3. Accumulated Heat Stress (DHW) by Region\nDegree Heating Weeks (DHW) quantify the accumulated heat stress experienced by corals over a rolling 12-week window. The chart below shows the mean DHW calculated across all available satellite-linked survey records for each ocean basin."
+  },
+  {
+    "objectID": "case-studies.html#empirical-interpretation-regional-context",
+    "href": "case-studies.html#empirical-interpretation-regional-context",
+    "title": "Regional Case Studies",
+    "section": "4. Empirical Interpretation & Regional Context",
+    "text": "4. Empirical Interpretation & Regional Context\nCalculating averages directly from the observational records reveals clear differences across the three ocean basins:\n\nCaribbean (Mean Bleaching: 20.3%, Mean DHW: 1.55 °C-weeks):\nCaribbean reefs exhibit the highest regional average bleaching percentage (20.3% across 12,945 survey records), despite experiencing lower average accumulated heat stress (1.55 °C-weeks across 5,416 records). This pattern indicates that Caribbean coral communities frequently bleach at lower thermal thresholds, likely influenced by the enclosed geography of the Caribbean basin and baseline ecological vulnerability.\nIndian Ocean (Mean Bleaching: 15.0%, Mean DHW: 3.41 °C-weeks):\nSurveys across the Indian Ocean record the highest mean heat stress (3.41 °C-weeks across 1,632 records) and substantial average bleaching (15.0% across 2,397 records). Strong basin-wide warming events periodically push large swaths of shallow fringing reefs and atolls past their thermal tipping points.\nPacific Ocean (Mean Bleaching: 11.7%, Mean DHW: 3.23 °C-weeks):\nThe Pacific Ocean contains the largest number of survey records (15,831 bleaching observations) and exhibits a lower regional average bleaching percentage (11.7%). Because the Pacific spans a vast geographic area with many remote and well-flushed reef tracts, broad regional averages remain moderate even though localized marine heatwaves reach severe peaks (maximum observed DHW of 30.1 °C-weeks).\n\n\nDistinguishing Ecological Drivers from Tourism Exposure\nIt is important to emphasize that coral bleaching is driven by marine heatwaves and thermal stress, not by tourism numbers. Tourism levels do not determine bleaching rates; rather, tourism statistics highlight the socioeconomic exposure of each region. In areas with high tourist visitation—such as the Caribbean and major Pacific island destinations—coral degradation carries severe economic and cultural consequences for coastal livelihoods that rely on healthy reef ecosystems."
+  },
+  {
     "objectID": "index.html",
     "href": "index.html",
     "title": "Global Coral Reef & Bleaching Analysis",
