@@ -10,6 +10,12 @@ This website was created by Isabella Thaxton, a student at New College of Florid
 
 Corals live in a partnership with microscopic algae (zooxanthellae) inside their tissues that give corals their vibrant colors and supply most of their energy through photosynthesis. When corals become stressed—most often by unusually warm water—they expel these algae, turning ghostly white ("bleached"). Bleached corals are not immediately dead, and they can recover if conditions cool down in time, but prolonged bleaching starves them and increases mortality.
 
+::: {layout-ncol=2}
+![On the left, healthy elkhorn coral at Horseshoe Reef in the upper Florida Keys before last summer’s mass bleaching event. And on the right, bleached wild and outplanted staghorn and brain corals at Sombrero Key Reef in the middle Florida Keys in the summer of 2023.](florida-keys2023.png)
+
+![The image above shows a healthy coral compared to a bleached coral. Coral bleaching events have caused a tremendous loss of ocean biodiversity in recent years; the Great Barrier Reef has seen four mass coral bleaching events since 2016.](great-barrier-reef2016.jpg)
+:::
+
 ## What Is Heat Stress?
 
 Marine heat stress occurs when ocean temperatures stay warmer than the normal hottest summer temperatures corals are adapted to tolerate. Scientists commonly measure accumulated heat stress using **Degree Heating Weeks (DHW, °C-weeks)**, which combines both how hot the water gets above normal summer maximums and how many weeks that warmth lasts. Significant coral bleaching typically begins around 4 °C-weeks, while severe bleaching and mortality become widespread above 8 °C-weeks.

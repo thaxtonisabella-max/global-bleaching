@@ -10,9 +10,84 @@ execute:
 ```{r}
 library(tidyverse)
 library(leaflet)
+library(plotly)
 ```
 
-## 1. Global Reef Survey Explorer
+## 1. Bleaching Through Time: Interactive Timeline
+
+Explore how coral bleaching has evolved across four decades of global monitoring. **Hover** over any point to inspect annual survey counts, average bleaching severity, and major climate milestones. Use the **range slider** at the bottom or drag across the chart to zoom into specific eras.
+
+```{r}
+# Summarize global surveys and bleaching by year
+timeline_data <- read_csv("data/zenodo_6780843.csv", show_col_types = FALSE) |>
+  dplyr::filter(!is.na(YEAR), YEAR >= 1980, YEAR <= 2017) |>
+  dplyr::summarize(
+    total_surveys = n(),
+    avg_bleach = round(mean(PCT_BLEACHED[!is.na(PCT_BLEACHED) & PCT_BLEACHED >= 0 & PCT_BLEACHED <= 100], na.rm = TRUE), 1),
+    severe_count = sum(!is.na(PCT_BLEACHED) & PCT_BLEACHED >= 50),
+    .by = YEAR
+  ) |>
+  dplyr::arrange(YEAR) |>
+  dplyr::mutate(
+    avg_bleach = if_else(is.nan(avg_bleach), 0, avg_bleach),
+    event_label = dplyr::case_when(
+      YEAR == 1983 ~ "1982–1983 El Niño: First widely recorded regional mass mortality",
+      YEAR == 1998 ~ "1998 1st Global Bleaching Event: Strongest 20th-century El Niño",
+      YEAR == 2010 ~ "2010 2nd Global Bleaching Event: Basin-scale marine heatwaves",
+      YEAR == 2016 ~ "2014–2017 3rd Global Event: Longest & most widespread on record",
+      TRUE ~ "Routine monitoring period"
+    ),
+    is_milestone = event_label != "Routine monitoring period",
+    tooltip = paste0(
+      "<b>Year: ", YEAR, "</b><br>",
+      "• Average Bleaching: <b>", avg_bleach, "%</b><br>",
+      "• Surveys Conducted: <b>", scales::comma(total_surveys), "</b><br>",
+      "• Severe Bleaching Sites (≥50%): <b>", scales::comma(severe_count), "</b><br>",
+      "• Climate Context: <i>", event_label, "</i>"
+    )
+  )
+
+plot_ly(timeline_data, x = ~YEAR) |>
+  add_lines(
+    y = ~avg_bleach,
+    name = "Average Bleaching (%)",
+    line = list(color = "#126782", width = 3)
+  ) |>
+  add_markers(
+    y = ~avg_bleach,
+    text = ~tooltip,
+    hoverinfo = "text",
+    marker = list(
+      size = ~pmax(9, pmin(22, sqrt(total_surveys) / 2.3)),
+      color = ~if_else(is_milestone, "#F08D83", "#55B9B0"),
+      line = list(color = "#092C3E", width = 1.5)
+    ),
+    name = "Survey Year"
+  ) |>
+  layout(
+    title = list(
+      text = "<b>Global Coral Bleaching Timeline (1980–2017)</b>",
+      font = list(family = "inherit", size = 16, color = "#092C3E")
+    ),
+    xaxis = list(
+      title = "Year (Drag the slider handles below to focus on specific years)",
+      rangeslider = list(visible = TRUE, thickness = 0.08),
+      tickmode = "linear",
+      tick0 = 1980,
+      dtick = 5
+    ),
+    yaxis = list(
+      title = "Average Coral Bleached (%)",
+      range = c(0, 105)
+    ),
+    showlegend = FALSE,
+    hovermode = "closest"
+  )
+```
+
+This interactive timeline maps annual coral bleaching severity alongside total survey records from 1980 through 2017. Red markers highlight major global bleaching milestones (1983, 1998, 2010, and 2016), point sizes reflect survey volumes, and the interactive slider allows smooth exploration across time.
+
+## 2. Global Reef Survey Explorer
 
 Use the interactive map below to explore surveyed coral reef sites around the world. You can:
 
@@ -105,7 +180,7 @@ reef_map |>
   )
 ```
 
-## 2. Coral Bleaching Photo Field Guide
+## 3. Coral Bleaching Photo Field Guide
 
 Click any reef pin on the map below to view an underwater photograph of coral bleaching taken at that location, along with when it was captured and the marine heatwave event behind it.
 
@@ -171,10 +246,3 @@ leaflet(bleaching_photos) |>
   )
 ```
 
-## Other Examples
-
-::: {layout-ncol=2}
-![On the left, healthy elkhorn coral at Horseshoe Reef in the upper Florida Keys before last summer’s mass bleaching event. And on the right, bleached wild and outplanted staghorn and brain corals at Sombrero Key Reef in the middle Florida Keys in the summer of 2023.](florida-keys2023.png)
-
-![The image above shows a healthy coral compared to a bleached coral. Coral bleaching events have caused a tremendous loss of ocean biodiversity in recent years; the Great Barrier Reef has seen four mass coral bleaching events since 2016.](great-barrier-reef2016.jpg)
-:::

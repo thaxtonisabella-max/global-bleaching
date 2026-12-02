@@ -11,7 +11,13 @@ execute:
 library(tidyverse)
 ```
 
-## High-Resolution Global Mass Coral Bleaching Dataset V2.0 (`zenodo.org/records/6780843`)
+### Why are the world's coral reefs turning white—and what does it mean for our oceans?
+
+Coral reefs support over 25% of all marine life and sustain coastal tourism economies worldwide. Yet, as ocean temperatures rise, prolonged marine heatwaves force corals to expel the colorful symbiotic algae living in their tissues—a stress response known as **coral bleaching**.
+
+This project investigates over 34,000 observational survey records from the Global Coral Bleaching Database alongside regional tourism metrics to explore how marine heat stress is transforming reefs across the globe.
+
+## Global Thermal Stress vs. Bleaching Severity
 
 ```{r}
 # Read Zenodo 6780843 (Urcelay & Donner V2.0)

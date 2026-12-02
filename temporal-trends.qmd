@@ -1,0 +1,211 @@
+---
+title: "Temporal Trends in Global Coral Bleaching"
+format: html
+execute:
+  echo: false
+  message: false
+  warning: false
+---
+
+```{r}
+library(tidyverse)
+library(scales)
+
+# Read historical bleaching observations from Zenodo Record 6780843
+bleach_history <- read_csv("data/zenodo_6780843.csv", show_col_types = FALSE) |>
+  filter(!is.na(YEAR), YEAR >= 1980) |>
+  mutate(
+    dhw = as.numeric(CRW_DHW),
+    decade = paste0(floor(YEAR / 10) * 10, "s")
+  )
+```
+
+This page investigates how global coral bleaching observations and accumulated ocean heat stress have evolved from **1980 through 2017**. By looking across decades and individual survey years, we can observe both the expansion of scientific monitoring and the intensifying impact of marine heatwaves.
+
+## 1. Recorded Bleaching Observations by Year (1980–2017)
+
+The line graph below shows the annual count of surveyed reef observations. Noticeable peaks coincide with the three historically recognized **Global Coral Bleaching Events** (1998, 2010, and 2015–2017).
+
+```{r}
+# Annual survey counts
+yearly_counts <- bleach_history |>
+  summarize(
+    total_surveys = n(),
+    bleaching_surveys = sum(!is.na(PCT_BLEACHED) & PCT_BLEACHED >= 0 & PCT_BLEACHED <= 100),
+    .by = YEAR
+  )
+
+ggplot(yearly_counts, aes(x = YEAR, y = total_surveys)) +
+  geom_area(fill = "#e0f2fe", alpha = 0.6) +
+  geom_line(color = "#0284c7", linewidth = 1.1) +
+  geom_point(color = "#0369a1", size = 2.2) +
+  # Annotate the three global bleaching events
+  annotate(
+    "text", x = 1998, y = 3200,
+    label = "1998 Event\n(Super El Niño)",
+    size = 3.3, fontface = "italic", color = "#0f172a"
+  ) +
+  annotate(
+    "segment", x = 1998, xend = 1998, y = 2500, yend = 1750,
+    arrow = arrow(length = unit(0.18, "cm")), color = "#64748b"
+  ) +
+  annotate(
+    "text", x = 2010, y = 3000,
+    label = "2010 Event",
+    size = 3.3, fontface = "italic", color = "#0f172a"
+  ) +
+  annotate(
+    "segment", x = 2010, xend = 2010, y = 2400, yend = 1850,
+    arrow = arrow(length = unit(0.18, "cm")), color = "#64748b"
+  ) +
+  annotate(
+    "text", x = 2016, y = 7900,
+    label = "2015–2017 Third Global Event\n(Record Peak: 7,090 surveys in 2016)",
+    size = 3.3, fontface = "bold", color = "#b91c1c"
+  ) +
+  annotate(
+    "segment", x = 2016, xend = 2016, y = 7300, yend = 7150,
+    arrow = arrow(length = unit(0.18, "cm")), color = "#b91c1c"
+  ) +
+  scale_x_continuous(breaks = seq(1980, 2020, by = 5)) +
+  scale_y_continuous(labels = comma, limits = c(0, 8500)) +
+  labs(
+    title = "Annual Volume of Recorded Coral Reef Surveys (1980–2017)",
+    subtitle = "Survey records surged dramatically after global monitoring networks formalized in the late 1990s",
+    x = "Survey Year",
+    y = "Number of Recorded Surveys",
+    caption = "Source: Global Coral Bleaching Database (Zenodo Record 6780843)"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    panel.grid.minor = element_blank(),
+    plot.title = element_text(face = "bold")
+  )
+```
+
+This line graph tracks the total volume of documented coral reef surveys conducted worldwide each year between 1980 and 2017. It illustrates how coral monitoring transformed from sporadic, event-driven research in the 1980s into systematic global observation networks, with dramatic reporting surges aligning with major El Niño bleaching events in 1998, 2010, and 2015–2017.
+
+## 2. Average Coral Bleaching Percentage Across Decades
+
+This bar chart compares the mean observed percentage of bleached coral across four decades.
+
+```{r}
+# Decadal averages calculated from all valid percentage bleached records
+decadal_bleaching <- bleach_history |>
+  filter(!is.na(PCT_BLEACHED), PCT_BLEACHED >= 0, PCT_BLEACHED <= 100) |>
+  summarize(
+    n_surveys = n(),
+    avg_bleaching = mean(PCT_BLEACHED),
+    .by = decade
+  ) |>
+  filter(decade %in% c("1980s", "1990s", "2000s", "2010s"))
+
+ggplot(decadal_bleaching, aes(x = decade, y = avg_bleaching, fill = decade)) +
+  geom_col(width = 0.55, show.legend = FALSE) +
+  geom_text(
+    aes(label = paste0(round(avg_bleaching, 1), "%\n(n = ", comma(n_surveys), ")")),
+    vjust = -0.3,
+    size = 4,
+    fontface = "bold",
+    lineheight = 0.9
+  ) +
+  scale_y_continuous(
+    labels = label_percent(scale = 1),
+    limits = c(0, 36),
+    expand = expansion(mult = c(0, 0.1))
+  ) +
+  scale_fill_brewer(palette = "Blues") +
+  labs(
+    title = "Average Coral Bleaching Severity by Decade",
+    subtitle = "Calculated across all valid quantitative bleaching survey records",
+    x = "Decade",
+    y = "Average Coral Bleached (%)",
+    caption = "Source: Global Coral Bleaching Database (Zenodo Record 6780843)"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    panel.grid.major.x = element_blank(),
+    plot.title = element_text(face = "bold")
+  )
+```
+
+This bar chart shows the average percentage of coral bleached across four distinct decades from the 1980s through the 2010s. The higher bleaching average in the 1980s stems from early historical reporting bias—when researchers predominantly conducted surveys in response to severe mortality events—whereas modern monitoring systematically records both healthy and stressed reefs.
+
+## 3. How Accumulated Ocean Heat Stress Relates to Bleaching Over Time
+
+Corals are sensitive to thermal anomalies. Scientists measure accumulated thermal stress using **Degree Heating Weeks (DHW, °C-weeks)**, which factors in both how far ocean temperatures rise above the normal summer maximum and how many consecutive weeks that excess heat persists.
+
+In this database, satellite-derived DHW records are available for the **2014–2017 Third Global Coral Bleaching Event**, documenting over 12,600 paired heat stress and bleaching measurements:
+
+```{r}
+# Heat stress category breakdown
+dhw_impact <- bleach_history |>
+  filter(!is.na(dhw), dhw >= 0, !is.na(PCT_BLEACHED), PCT_BLEACHED >= 0, PCT_BLEACHED <= 100) |>
+  mutate(
+    stress_level = case_when(
+      dhw == 0 ~ "0 DHW (No Stress)",
+      dhw < 4 ~ "0–4 DHW (Low Stress)",
+      dhw < 8 ~ "4–8 DHW (Alert Level 1)",
+      TRUE ~ "8+ DHW (Alert Level 2)"
+    ),
+    stress_level = factor(
+      stress_level,
+      levels = c("0 DHW (No Stress)", "0–4 DHW (Low Stress)", "4–8 DHW (Alert Level 1)", "8+ DHW (Alert Level 2)")
+    )
+  ) |>
+  summarize(
+    obs = n(),
+    avg_bleach = mean(PCT_BLEACHED),
+    .by = stress_level
+  )
+
+ggplot(dhw_impact, aes(x = stress_level, y = avg_bleach, fill = stress_level)) +
+  geom_col(width = 0.55, show.legend = FALSE) +
+  geom_text(
+    aes(label = paste0(round(avg_bleach, 1), "%\n(n = ", comma(obs), ")")),
+    vjust = -0.3,
+    size = 3.8,
+    fontface = "bold",
+    lineheight = 0.9
+  ) +
+  scale_y_continuous(
+    labels = label_percent(scale = 1),
+    limits = c(0, 45),
+    expand = expansion(mult = c(0, 0.1))
+  ) +
+  scale_fill_manual(
+    values = c(
+      "0 DHW (No Stress)" = "#74c476",
+      "0–4 DHW (Low Stress)" = "#fed976",
+      "4–8 DHW (Alert Level 1)" = "#fd8d3c",
+      "8+ DHW (Alert Level 2)" = "#e31a1c"
+    )
+  ) +
+  labs(
+    title = "Empirical Bleaching Severity by Heat Stress Level (2014–2017)",
+    subtitle = "Bleaching doubles once accumulated thermal stress crosses NOAA's Alert Level 1 (4 °C-weeks)",
+    x = "Accumulated Thermal Stress Level",
+    y = "Average Coral Bleached (%)",
+    caption = "Source: NOAA Coral Reef Watch / Zenodo Record 6780843"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    panel.grid.major.x = element_blank(),
+    plot.title = element_text(face = "bold")
+  )
+```
+
+This bar chart illustrates how coral bleaching severity directly corresponds with accumulated ocean heat stress (measured in Degree Heating Weeks) during the 2014–2017 global bleaching event. Average bleaching more than doubles once heat stress crosses NOAA's Alert Level 1 threshold (4 °C-weeks), confirming that prolonged thermal stress is a key driver of severe mass bleaching.
+
+The empirical observations confirm that thermal stress thresholds strongly predict bleaching outcomes:
+- Under **no heat stress (0 DHW)**, baseline bleaching remains below 8%.
+- Crossing into **Alert Level 1 (4–8 DHW)** causes average observed bleaching to jump to **34.0%**.
+- Under severe **Alert Level 2 (8+ DHW)** conditions, average bleaching reaches **37.9%**, with widespread risk of irreversible coral mortality.
+
+## 4. Key Patterns and Observations
+
+A closer look at the temporal data reveals three main takeaways:
+
+1. **Surge in Survey Coverage:** Recorded surveys expanded from 261 in the 1980s to over 23,600 in the 2010s, driven by the emergence of standardized global monitoring networks rather than an absence of reefs in earlier decades.
+2. **The 1980s Reporting Bias:** The high 1980s average (30.3%) reflects historical bias—early scientists primarily surveyed severe die-offs—whereas modern programs monitor both healthy and stressed reefs (averaging ~14–16%).
+3. **El Niño Warming Waves:** Sharp spikes in 1998, 2010, and 2016 demonstrate that major bleaching occurs in synchronized global waves when natural El Niño events compound background ocean warming.

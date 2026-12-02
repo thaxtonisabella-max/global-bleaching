@@ -1,5 +1,5 @@
 ---
-title: "Regional Case Studies"
+title: "Pacific Ocean Case Study"
 format: html
 execute:
   echo: false
@@ -12,85 +12,96 @@ library(tidyverse)
 library(leaflet)
 library(scales)
 
-# Distinct color palette per ocean region: Caribbean = Orange, Indian Ocean = Green, Pacific = Blue
-region_colors <- c(
-  "Caribbean" = "#ff7f00",
-  "Indian Ocean" = "#33a02c",
-  "Pacific Ocean" = "#1f78b4"
+# Distinct color palette for Pacific subregions
+subregion_colors <- c(
+  "Micronesia" = "#ff7f00",
+  "Polynesia & Hawaii" = "#984ea3",
+  "Melanesia & Australia" = "#377eb8",
+  "Coral Triangle" = "#4daf4a"
 )
 ```
 
-This page analyzes coral bleaching observations and accumulated heat stress across three ocean regions: the **Caribbean**, the **Indian Ocean**, and the **Pacific Ocean**. All averages and summary statistics presented below are calculated directly from the recorded reef survey observations in the global database.
+The Pacific Ocean represents the largest and most data-rich marine region in the global coral bleaching dataset, comprising **19,658 survey observations** (over 52% of all recorded data). Because the Pacific spans thousands of miles of open ocean, fringing reefs, and volcanic atolls, bleaching severity and heat stress vary markedly across its subregions.
+
+All averages and metrics shown below are calculated directly from recorded Pacific reef surveys.
 
 ```{r}
-# Load global bleaching observations and standardize ocean regions
-bleach_data <- read_csv("data/zenodo_6780843.csv", show_col_types = FALSE) |>
+# Load and filter for Pacific Ocean observations
+pac_data <- read_csv("data/zenodo_6780843.csv", show_col_types = FALSE) |>
   mutate(
     region = if_else(OCEAN_REGION == "NA Pacific Ocean", "Pacific Ocean", OCEAN_REGION),
-    dhw = as.numeric(CRW_DHW)
+    dhw = as.numeric(CRW_DHW),
+    subregion = case_when(
+      COUNTRY %in% c("Palau", "Guam", "Northern Mariana Islands", "Marshall Islands", "Federated States of Micronesia", "Kiribati", "Nauru") ~ "Micronesia",
+      COUNTRY %in% c("United States", "French Polynesia", "American Samoa", "Samoa", "Cook Islands", "Tonga", "Tuvalu", "Niue") ~ "Polynesia & Hawaii",
+      COUNTRY %in% c("Australia", "Fiji", "Papua New Guinea", "Solomon Islands", "New Caledonia", "Vanuatu") ~ "Melanesia & Australia",
+      COUNTRY %in% c("Philippines", "Indonesia", "Malaysia", "Timor-Leste") ~ "Coral Triangle",
+      TRUE ~ "Other Pacific"
+    )
   ) |>
-  filter(region %in% c("Caribbean", "Indian Ocean", "Pacific Ocean"))
+  filter(region == "Pacific Ocean", subregion != "Other Pacific")
 
-# Calculate regional averages directly from actual survey records
-regional_bleaching <- bleach_data |>
+# Calculate empirical subregional averages directly from observations
+subregion_bleach <- pac_data |>
   filter(!is.na(PCT_BLEACHED), PCT_BLEACHED >= 0, PCT_BLEACHED <= 100) |>
   summarize(
     n_bleach = n(),
-    avg_bleaching = mean(PCT_BLEACHED),
-    median_bleaching = median(PCT_BLEACHED),
-    .by = region
+    avg_bleach = mean(PCT_BLEACHED),
+    median_bleach = median(PCT_BLEACHED),
+    .by = subregion
   )
 
-regional_dhw <- bleach_data |>
+subregion_dhw <- pac_data |>
   filter(!is.na(dhw), dhw >= 0) |>
   summarize(
     n_dhw = n(),
     avg_dhw = mean(dhw),
     max_dhw = max(dhw),
-    .by = region
+    .by = subregion
   )
 
-# Combine into a single regional summary table
-regional_stats <- left_join(regional_bleaching, regional_dhw, by = "region") |>
-  mutate(region = fct_reorder(region, avg_bleaching, .desc = TRUE))
+subregion_stats <- left_join(subregion_bleach, subregion_dhw, by = "subregion") |>
+  mutate(subregion = fct_reorder(subregion, avg_bleach, .desc = TRUE))
 ```
 
-## 1. Regional Bleaching & Coastal Tourism Hotspots
+## 1. Pacific Reef & Tourism Hotspots Map
 
-The map below highlights major coastal centers across the Caribbean, Indian Ocean, and Pacific Ocean. Bleaching percentages and heat stress values in each popup are computed directly from the survey observations recorded for that area. Use the layer checkboxes in the top right to filter by ocean region.
+The map below highlights key island destinations and coral reef systems across the Pacific. Every marker's survey count, average bleaching percentage, and heat stress score are calculated directly from empirical records in the database. Use the layer control in the upper right to toggle between Pacific subregions.
 
 ```{r}
-# Destinations of interest with their geographic coordinates and tourism context
-hubs_meta <- tribble(
-  ~destination, ~country_match, ~region, ~lat, ~lng, ~tourism_stat,
-  "Mesoamerican Reef (Yucatan)", "Mexico", "Caribbean", 20.6296, -87.0739, "9.5M stayover visitors (2024)",
-  "The Bahamas", "Bahamas", "Caribbean", 25.0343, -77.3963, "4.0M stayover arrivals (2024)",
-  "Florida Keys / U.S. Caribbean", "United States", "Caribbean", 24.6267, -81.1103, "High-density coastal marine recreation",
-  "Maldives Atolls", "Maldives", "Indian Ocean", 4.1755, 73.5093, "1.8M international arrivals",
-  "Lakshadweep & Andaman", "India", "Indian Ocean", 10.5667, 72.6417, "Surging domestic coastal travel (+9.2%)",
-  "Seychelles", "Seychelles", "Indian Ocean", -4.6796, 55.4920, "350k luxury ecotourists",
-  "Fiji", "Fiji", "Pacific Ocean", -17.7667, 177.3833, "~800k annual visitors post-reopening",
-  "Palau", "Palau", "Pacific Ocean", 7.3419, 134.4789, "Strict visitor eco-pledge model",
-  "Great Barrier Reef", "Australia", "Pacific Ocean", -16.9203, 145.7710, "Over 2M annual marine tourists"
+# Key Pacific destinations with coordinates and tourism indicators
+pac_hubs_meta <- tribble(
+  ~destination, ~country_match, ~subregion, ~lat, ~lng, ~tourism_stat,
+  "Great Barrier Reef", "Australia", "Melanesia & Australia", -16.9203, 145.7710, "Over 2M annual marine tourists",
+  "Fiji (Mamanuca & Coral Coast)", "Fiji", "Melanesia & Australia", -17.7667, 177.3833, "~800k annual visitors post-reopening",
+  "Papua New Guinea (Kimbe Bay)", "Papua New Guinea", "Melanesia & Australia", -5.5500, 150.1500, "Niche diving & liveaboard ecotourism",
+  "Solomon Islands (Marovo Lagoon)", "Solomon Islands", "Melanesia & Australia", -8.5000, 158.0000, "Community-managed marine ecotourism",
+  "Palau (Rock Islands)", "Palau", "Micronesia", 7.3419, 134.4789, "Strict visitor eco-pledge model",
+  "Guam (Tumon Bay)", "Guam", "Micronesia", 13.4443, 144.7937, "1.5M annual visitors pre-pandemic",
+  "Hawaii (Oahu & Maui)", "United States", "Polynesia & Hawaii", 21.3069, -157.8583, "Over 9M annual visitors across islands",
+  "French Polynesia (Moorea & Tahiti)", "French Polynesia", "Polynesia & Hawaii", -17.5388, -149.8295, "300k luxury & lagoon ecotourists",
+  "American Samoa (Tutuila)", "American Samoa", "Polynesia & Hawaii", -14.2756, -170.7020, "National marine sanctuary & cultural fishing",
+  "Philippines (Coral Triangle)", "Philippines", "Coral Triangle", 11.0000, 123.0000, "5M+ coastal & island visitors",
+  "Indonesia (Coral Triangle)", "Indonesia", "Coral Triangle", -2.5000, 120.0000, "World biodiversity epicenter & dive hubs"
 )
 
-# Compute actual observed metrics directly from survey records for each destination
-hub_obs <- bleach_data |>
-  filter(COUNTRY %in% hubs_meta$country_match) |>
+# Compute actual observed metrics for each destination
+pac_hub_obs <- pac_data |>
+  filter(COUNTRY %in% pac_hubs_meta$country_match) |>
   summarize(
     obs_count = n(),
     avg_bleach = round(mean(PCT_BLEACHED[!is.na(PCT_BLEACHED) & PCT_BLEACHED >= 0 & PCT_BLEACHED <= 100]), 1),
     avg_dhw = round(mean(dhw[!is.na(dhw) & dhw >= 0]), 1),
-    .by = c(region, COUNTRY)
+    .by = COUNTRY
   )
 
-case_hubs <- hubs_meta |>
-  left_join(hub_obs, by = c("region", "country_match" = "COUNTRY")) |>
+pac_hubs <- pac_hubs_meta |>
+  left_join(pac_hub_obs, by = c("country_match" = "COUNTRY")) |>
   mutate(
     popup_content = paste0(
       "<div style='min-width: 220px;'>",
       "<h5 style='margin:0 0 4px 0; color:#1a365d; font-size:1.05em;'>", destination, "</h5>",
-      "<p style='margin:0 0 6px 0; font-size:0.85em; color:#555;'><strong>Region:</strong> ", region, "</p>",
+      "<p style='margin:0 0 6px 0; font-size:0.85em; color:#555;'><strong>Subregion:</strong> ", subregion, "</p>",
       "<hr style='margin:4px 0;'/>",
       "<p style='margin:3px 0; font-size:0.85em;'><strong>Surveys Analyzed:</strong> ", obs_count, "</p>",
       "<p style='margin:3px 0; font-size:0.85em;'><strong>Observed Bleaching:</strong> ", avg_bleach, "%</p>",
@@ -102,50 +113,54 @@ case_hubs <- hubs_meta |>
 
 map <- leaflet(options = leafletOptions(preferCanvas = TRUE)) |>
   addProviderTiles(providers$Esri.WorldTopoMap) |>
-  setView(lng = 20, lat = 10, zoom = 2)
+  setView(lng = 165, lat = -2, zoom = 3)
 
-for (reg in names(region_colors)) {
-  sub_data <- case_hubs |> filter(region == reg)
-  map <- map |>
-    addCircleMarkers(
-      data = sub_data,
-      lng = ~lng,
-      lat = ~lat,
-      radius = 9,
-      stroke = TRUE,
-      weight = 2,
-      color = "#ffffff",
-      fillColor = region_colors[reg],
-      fillOpacity = 0.9,
-      popup = ~popup_content,
-      label = ~paste0(destination, " (", avg_bleach, "% observed bleaching)"),
-      group = reg
-    )
+for (sub in names(subregion_colors)) {
+  sub_pts <- pac_hubs |> filter(subregion == sub)
+  if (nrow(sub_pts) > 0) {
+    map <- map |>
+      addCircleMarkers(
+        data = sub_pts,
+        lng = ~lng,
+        lat = ~lat,
+        radius = 10,
+        stroke = TRUE,
+        weight = 2,
+        color = "#ffffff",
+        fillColor = unname(subregion_colors[sub]),
+        fillOpacity = 0.9,
+        popup = ~popup_content,
+        label = ~paste0(destination, " (", avg_bleach, "% observed bleaching)"),
+        group = sub
+      )
+  }
 }
 
 map |>
   addLayersControl(
-    overlayGroups = names(region_colors),
+    overlayGroups = names(subregion_colors),
     options = layersControlOptions(collapsed = FALSE)
   ) |>
   addLegend(
     position = "bottomright",
-    colors = unname(region_colors),
-    labels = names(region_colors),
-    title = "Ocean Region",
+    colors = unname(subregion_colors),
+    labels = names(subregion_colors),
+    title = "Pacific Subregion",
     opacity = 0.9
   )
 ```
 
-## 2. Average Coral Bleaching by Region
+This interactive map displays major coral reef destinations across the Pacific Ocean, categorized by subregion. Click any circle marker to view empirical survey counts, average coral bleaching percentages, satellite heat stress levels, and local tourism statistics.
 
-This bar chart displays the mean coral bleaching percentage calculated across all recorded survey observations in each region (12,945 surveys in the Caribbean, 2,397 in the Indian Ocean, and 15,831 in the Pacific Ocean).
+## 2. Average Coral Bleaching Across Pacific Subregions
+
+This bar chart compares empirical mean coral bleaching percentages across the four major Pacific subregions.
 
 ```{r}
-ggplot(regional_stats, aes(x = region, y = avg_bleaching, fill = region)) +
+ggplot(subregion_stats, aes(x = subregion, y = avg_bleach, fill = subregion)) +
   geom_col(width = 0.55, show.legend = FALSE) +
   geom_text(
-    aes(label = paste0(round(avg_bleaching, 1), "%\n(n = ", scales::comma(n_bleach), ")")),
+    aes(label = paste0(round(avg_bleach, 1), "%\n(n = ", scales::comma(n_bleach), ")")),
     vjust = -0.3,
     size = 4,
     fontface = "bold",
@@ -153,13 +168,13 @@ ggplot(regional_stats, aes(x = region, y = avg_bleaching, fill = region)) +
   ) +
   scale_y_continuous(
     labels = label_percent(scale = 1),
-    limits = c(0, 27),
+    limits = c(0, 22),
     expand = expansion(mult = c(0, 0.1))
   ) +
-  scale_fill_manual(values = region_colors) +
+  scale_fill_manual(values = subregion_colors) +
   labs(
-    title = "Empirical Average Coral Bleaching Severity by Ocean Region",
-    subtitle = "Calculated across all valid survey records of coral bleaching percentage",
+    title = "Average Coral Bleaching Across Pacific Subregions",
+    subtitle = "Micronesia and Polynesia exhibit higher average observed bleaching than the Coral Triangle",
     x = NULL,
     y = "Average Coral Bleached (%)",
     caption = "Source: Global Coral Bleaching Database (Zenodo Record 6780843)"
@@ -171,15 +186,17 @@ ggplot(regional_stats, aes(x = region, y = avg_bleaching, fill = region)) +
   )
 ```
 
-## 3. Accumulated Heat Stress (DHW) by Region
+This bar chart compares average observed coral bleaching percentages across the four Pacific subregions. It reveals that Micronesia and Polynesia experienced higher average bleaching severity than Melanesia & Australia and the biodiverse Coral Triangle.
 
-Degree Heating Weeks (DHW) quantify the accumulated heat stress experienced by corals over a rolling 12-week window. The chart below shows the mean DHW calculated across all available satellite-linked survey records for each ocean basin.
+## 3. Accumulated Heat Stress (DHW) Across Pacific Subregions
+
+Degree Heating Weeks (DHW) measure sustained thermal stress. The chart below shows mean accumulated heat stress alongside maximum values recorded in each subregion.
 
 ```{r}
-dhw_stats <- regional_stats |>
-  mutate(region = fct_reorder(region, avg_dhw, .desc = TRUE))
+dhw_order <- subregion_stats |>
+  mutate(subregion = fct_reorder(subregion, avg_dhw, .desc = TRUE))
 
-ggplot(dhw_stats, aes(x = region, y = avg_dhw, fill = region)) +
+ggplot(dhw_order, aes(x = subregion, y = avg_dhw, fill = subregion)) +
   geom_col(width = 0.55, show.legend = FALSE) +
   geom_text(
     aes(label = paste0(round(avg_dhw, 2), " °C-wks\n(max ", round(max_dhw, 1), ", n = ", scales::comma(n_dhw), ")")),
@@ -188,13 +205,13 @@ ggplot(dhw_stats, aes(x = region, y = avg_dhw, fill = region)) +
     lineheight = 0.9
   ) +
   scale_y_continuous(
-    limits = c(0, 4.5),
+    limits = c(0, 6),
     expand = expansion(mult = c(0, 0.15))
   ) +
-  scale_fill_manual(values = region_colors) +
+  scale_fill_manual(values = subregion_colors) +
   labs(
-    title = "Empirical Mean Accumulated Heat Stress (Degree Heating Weeks)",
-    subtitle = "Indian and Pacific Ocean surveys recorded higher average and maximum thermal stress",
+    title = "Mean Accumulated Heat Stress in the Pacific Ocean",
+    subtitle = "Melanesia & Australia recorded the highest average heat stress across 3,703 satellite records",
     x = NULL,
     y = "Average Degree Heating Weeks (°C-weeks)",
     caption = "Source: NOAA Coral Reef Watch / Zenodo Record 6780843"
@@ -206,19 +223,24 @@ ggplot(dhw_stats, aes(x = region, y = avg_dhw, fill = region)) +
   )
 ```
 
-## 4. Empirical Interpretation & Regional Context
+This bar chart illustrates the average accumulated ocean heat stress (in Degree Heating Weeks) across Pacific subregions, along with maximum recorded values. Melanesia and Australia sustained the highest average thermal anomalies among surveyed Pacific regions.
 
-Calculating averages directly from the observational records reveals clear differences across the three ocean basins:
+## 4. Empirical Interpretation: Pacific Bleaching Patterns
 
-- **Caribbean (Mean Bleaching: 20.3%, Mean DHW: 1.55 °C-weeks):**  
-  Caribbean reefs exhibit the highest regional average bleaching percentage (20.3% across 12,945 survey records), despite experiencing lower average accumulated heat stress (1.55 °C-weeks across 5,416 records). This pattern indicates that Caribbean coral communities frequently bleach at lower thermal thresholds, likely influenced by the enclosed geography of the Caribbean basin and baseline ecological vulnerability.
+Analyzing the observational records reveals striking geographical variation across the Pacific basin:
 
-- **Indian Ocean (Mean Bleaching: 15.0%, Mean DHW: 3.41 °C-weeks):**  
-  Surveys across the Indian Ocean record the highest mean heat stress (3.41 °C-weeks across 1,632 records) and substantial average bleaching (15.0% across 2,397 records). Strong basin-wide warming events periodically push large swaths of shallow fringing reefs and atolls past their thermal tipping points.
+- **Melanesia & Australia (Highest Heat Stress: 4.63 DHW, 10.2% Bleaching):**  
+  Dominated by extensive survey efforts along the Great Barrier Reef ($n = 5,948$) and Fiji ($n = 526$), this subregion recorded the highest average thermal stress (4.63 °C-weeks). Repeated marine heatwaves have triggered localized severe events, though extensive offshore mixing and deeper reef passages keep the regional mean bleaching at 10.2%.
 
-- **Pacific Ocean (Mean Bleaching: 11.7%, Mean DHW: 3.23 °C-weeks):**  
-  The Pacific Ocean contains the largest number of survey records (15,831 bleaching observations) and exhibits a lower regional average bleaching percentage (11.7%). Because the Pacific spans a vast geographic area with many remote and well-flushed reef tracts, broad regional averages remain moderate even though localized marine heatwaves reach severe peaks (maximum observed DHW of 30.1 °C-weeks).
+- **Micronesia (Highest Observed Bleaching: 16.3%, 3.00 DHW):**  
+  Low-lying atolls and isolated archipelagos (including Palau, Guam, and the Northern Marianas) show the highest mean bleaching in the Pacific (16.3%). With heat stress reaching extreme peaks of up to 25.8 °C-weeks, shallow lagoon corals face acute vulnerability during El Niño warming phases.
 
-### Distinguishing Ecological Drivers from Tourism Exposure
+- **Polynesia & Hawaii (15.2% Bleaching, 1.44 DHW):**  
+  Surveys across Hawaii and French Polynesia document elevated average bleaching despite relatively low baseline heat stress (1.44 DHW). Subtropical reefs and isolated island systems show high sensitivity to even short thermal spikes.
 
-It is important to emphasize that **coral bleaching is driven by marine heatwaves and thermal stress, not by tourism numbers**. Tourism levels do not determine bleaching rates; rather, tourism statistics highlight the *socioeconomic exposure* of each region. In areas with high tourist visitation—such as the Caribbean and major Pacific island destinations—coral degradation carries severe economic and cultural consequences for coastal livelihoods that rely on healthy reef ecosystems.
+- **Coral Triangle (5.9% Bleaching, 1.20 DHW):**  
+  Encompassing the biodiverse waters of the Philippines, Indonesia, and Malaysia ($n = 5,091$), the Coral Triangle exhibits the lowest average bleaching (5.9%) and moderate heat stress (1.20 DHW), benefiting from strong internal currents and ocean mixing.
+
+### Connecting Observations to Pacific Island Tourism
+
+As highlighted in the tourism analysis, small Pacific island economies (such as Fiji, Palau, Samoa, and Vanuatu) experienced severe economic shocks during pandemic travel pauses and have worked to rebuild their visitor arrivals. Healthy coral reefs provide the primary natural attraction for this recovery. These empirical records demonstrate that thermal stress threats vary greatly across the Pacific, making localized marine conservation and sustainable ecotourism pledges essential to safeguarding island livelihoods.

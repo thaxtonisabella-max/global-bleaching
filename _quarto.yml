@@ -13,7 +13,12 @@ website:
         text: Explorations
       - href: case-studies.qmd
         text: Regional Case Studies
+      - href: temporal-trends.qmd
+        text: Temporal Trends
       - about.qmd
+  page-footer:
+    left: "Global Coral Bleaching & Ocean Trends"
+    right: "Zenodo 6780843 & NOAA Coral Reef Watch"
 
 format:
   html:
