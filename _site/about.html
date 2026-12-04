@@ -218,6 +218,7 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Florida Keys Bleaching Image; Credit: Ananda Ellis/NOAA</strong> (<a href="https://www.climate.gov/media/16043?utm_source=chatgpt.com">Climate.gov</a>).</li>
 <li><strong>Great Barrier Reef Image</strong> (<a href="https://www.biodiversityfacts.com/biodiversity-loss-in-pictures-observation-of-global-loss-of-biodiversity/">Biodiversity Facts</a>).</li>
 <li><strong>Coral Reef Background Image</strong> (<a href="https://catracalivre.com.br/noticias/coral-e-uma-planta-ou-um-animal-revelando-os-segredos-do-mar/?utm_source=chatgpt.com">Catraca Livre</a>).</li>
+<li><strong>Coral Reef Video Footage:</strong> ScubazooTV (<a href="http://www.youtube.com/@Scubazootv">YouTube</a>).</li>
 </ul>
 
 
@@ -297,7 +298,7 @@ ul.task-list li input[type="checkbox"] {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/thaxtonisabella-max\.github\.io\/global-bleaching\/");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -638,6 +639,11 @@ ul.task-list li input[type="checkbox"] {
 </div>
   </div>
 </footer>
+<div class="bg-video-wrap" aria-hidden="true">
+  <video autoplay="" muted="" loop="" playsinline="" poster="background-reef.png">
+    <source src="Life on the Coral Reef 4K_480p.mp4" type="video/mp4">
+  </video>
+</div>
 
 
 
